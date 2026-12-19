@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Winlocker" parent="android:Theme.Material.NoActionBar" />
+
+    <style name="Theme.Winlocker.Fullscreen" parent="Theme.Winlocker">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>
