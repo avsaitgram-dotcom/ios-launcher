@@ -52,8 +52,9 @@ class SetupFlow(private val act: MainActivity, private val onFinished: () -> Uni
         const val HELLO = 0; const val LANG = 1; const val REGION = 2; const val APPEARANCE = 3
         const val QUICK = 4; const val WIFI = 5; const val ACTIVATING = 6; const val PRIVACY = 7
         const val BIO = 8; const val PASS = 9; const val DATA = 10; const val ACCOUNT = 11
-        const val TERMS = 12; const val UPDATES = 13; const val LOCATION = 14; const val SCREENTIME = 15
-        const val ANALYTICS = 16; const val DISPLAY = 17; const val WELCOME = 18
+        const val TERMS = 12; const val UPDATES = 13; const val IMESSAGE = 14; const val LOCATION = 15
+        const val SIRI = 16; const val SCREENTIME = 17; const val ANALYTICS = 18; const val APPANALYTICS = 19
+        const val DISPLAY = 20; const val WELCOME = 21
     }
 
     init {
@@ -118,9 +119,12 @@ class SetupFlow(private val act: MainActivity, private val onFinished: () -> Uni
         ACCOUNT -> account()
         TERMS -> terms()
         UPDATES -> info("🔄", L.t("updTitle"), L.t("updBody"))
+        IMESSAGE -> info("💬", L.t("imTitle"), L.t("imBody"), L.t("later"))
         LOCATION -> location()
+        SIRI -> info("🎙", L.t("siriTitle"), L.t("siriBody"), L.t("later"))
         SCREENTIME -> info("⏳", L.t("stTitle"), L.t("stBody"), L.t("later"))
-        ANALYTICS -> analytics()
+        ANALYTICS -> analytics("📊", "anTitle", "anBody", "analytics")
+        APPANALYTICS -> analytics("📱", "appAnTitle", "appAnBody", "app_analytics")
         DISPLAY -> display()
         else -> welcome()
     }
@@ -472,9 +476,10 @@ class SetupFlow(private val act: MainActivity, private val onFinished: () -> Uni
         },
         secondary = L.t("locDisable"), onSecondary = { Prefs.putBool(act, "loc", false); next() })
 
-    private fun analytics(): View = page(icon = "📊", title = L.t("anTitle"), sub = L.t("anBody"),
-        primary = L.t("anShare"), onPrimary = { Prefs.putBool(act, "analytics", true); next() },
-        secondary = L.t("anNo"), onSecondary = { Prefs.putBool(act, "analytics", false); next() })
+    private fun analytics(icon: String, title: String, body: String, key: String): View =
+        page(icon = icon, title = L.t(title), sub = L.t(body),
+            primary = L.t("anShare"), onPrimary = { Prefs.putBool(act, key, true); next() },
+            secondary = L.t("anNo"), onSecondary = { Prefs.putBool(act, key, false); next() })
 
     private fun display(): View = page(title = L.t("dispTitle"), content = { b ->
         val rowL = LinearLayout(act).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
