@@ -4,6 +4,7 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
@@ -39,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private var originalBrightnessMode = -1
 
     private lateinit var audioManager: AudioManager
+    private var lockSoundPlayer: MediaPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         enableImmersiveMode()
         maximizeVolumeAndBrightness()
         tryStartLockTask()
+        startLockSound()
 
         val passwordInput = findViewById<EditText>(R.id.passwordInput)
         val unlockButton = findViewById<Button>(R.id.unlockButton)
@@ -109,7 +112,29 @@ class MainActivity : AppCompatActivity() {
     private fun unlockAndExit() {
         restoreVolumeAndBrightness()
         tryStopLockTask()
+        stopLockSound()
         finishAndRemoveTask() // really closes the app, no trick, no residual lock
+    }
+
+    /** Loops the res/raw/lock_sound audio for as long as the screen is locked. */
+    private fun startLockSound() {
+        lockSoundPlayer = MediaPlayer.create(this, R.raw.lock_sound)?.apply {
+            isLooping = true
+            start()
+        }
+    }
+
+    private fun stopLockSound() {
+        lockSoundPlayer?.let {
+            if (it.isPlaying) it.stop()
+            it.release()
+        }
+        lockSoundPlayer = null
+    }
+
+    override fun onDestroy() {
+        stopLockSound()
+        super.onDestroy()
     }
 
     /**
