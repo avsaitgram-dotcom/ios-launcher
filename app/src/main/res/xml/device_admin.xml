@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <!-- No special policies needed beyond being a basic device admin;
+             Lock Task Mode permission is granted via Device Owner status. -->
+    </uses-policies>
+</device-admin>
